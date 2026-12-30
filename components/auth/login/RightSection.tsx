@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 
 import { Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
 
-export default function LoginRightSection() {
+export default function RightSection() {
   const [showPassword, setShowPassword] = useState(false);
 
   const {
