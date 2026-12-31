@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 
 import { Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
 
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 export default function RightSection() {
@@ -34,10 +35,14 @@ export default function RightSection() {
     },
   });
 
+  const router = useRouter();
+
   const onSubmit = (data: LoginFormValues) => {
     console.log(data);
 
     toast.success("Login form validated successfully!");
+
+    router.push("/dashboard");
   };
 
   const onInvalid = () => {
@@ -163,7 +168,6 @@ export default function RightSection() {
           {/* Login Button */}
           <Button
             type="submit"
-            render={<Link href="/dashboard" />}
             className="h-16 w-full rounded-2xl bg-[#163D2B] text-lg font-semibold text-white hover:bg-[#20563D]"
           >
             Log In

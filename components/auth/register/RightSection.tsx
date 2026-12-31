@@ -14,6 +14,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import {
@@ -46,12 +47,16 @@ export default function RightSection() {
     },
   });
 
+  const router = useRouter();
+
   const onSubmit = (data: RegisterFormValues) => {
     console.log(data);
 
     toast.success(
       "Registration form validated successfully. Ready to send to backend!"
     );
+
+    router.push("/login");
   };
 
   const onInvalid = () => {
