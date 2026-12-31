@@ -163,6 +163,7 @@ export default function RightSection() {
           {/* Login Button */}
           <Button
             type="submit"
+            render={<Link href="/dashboard" />}
             className="h-16 w-full rounded-2xl bg-[#163D2B] text-lg font-semibold text-white hover:bg-[#20563D]"
           >
             Log In
