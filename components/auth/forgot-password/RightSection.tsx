@@ -12,6 +12,8 @@ import { Mail } from "lucide-react";
 import { forgotPasswordSchema } from "@/lib/schema/forgot-password-schema";
 import type { ForgotPasswordFormValues } from "@/lib/schema/forgot-password-schema";
 
+import { toast } from "sonner";
+
 export default function RightSection() {
   const {
     register,
@@ -27,10 +29,14 @@ export default function RightSection() {
   const onSubmit = (data: ForgotPasswordFormValues) => {
     console.log(data);
 
-    alert(
+    toast.success(
       "Email validated successfully. Ready to send password reset link to backend!"
     );
   };
+
+  const onInvalid = () => {
+    toast.error("Please check your email");
+  }
 
   return (
     <section className="flex items-center justify-center bg-white px-6 py-12 md:px-12">
@@ -61,7 +67,7 @@ export default function RightSection() {
         </div>
 
         {/* Forgot Password Form */}
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-5">
 
           {/* Email */}
           <div>

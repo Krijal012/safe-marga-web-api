@@ -16,6 +16,8 @@ import { Button } from "@/components/ui/button";
 
 import { Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
 
+import { toast } from "sonner";
+
 export default function RightSection() {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -35,8 +37,12 @@ export default function RightSection() {
   const onSubmit = (data: LoginFormValues) => {
     console.log(data);
 
-    alert("Login form validated successfully. Ready to send to backend!");
+    toast.success("Login form validated successfully!");
   };
+
+  const onInvalid = () => {
+    toast.error("Please check your email and password");
+  }
 
   return (
     <section className="flex items-center justify-center bg-white px-6 py-12 md:px-12">
@@ -68,7 +74,7 @@ export default function RightSection() {
 
         {/* Login Form */}
         <form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={handleSubmit(onSubmit, onInvalid)}
           className="space-y-5"
         >
 

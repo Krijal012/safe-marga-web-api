@@ -14,6 +14,8 @@ import {
 
 import { Button } from "@/components/ui/button";
 
+import { toast } from "sonner";
+
 import {
   UserRound,
   Mail,
@@ -47,10 +49,14 @@ export default function RightSection() {
   const onSubmit = (data: RegisterFormValues) => {
     console.log(data);
 
-    alert(
+    toast.success(
       "Registration form validated successfully. Ready to send to backend!"
     );
   };
+
+  const onInvalid = () => {
+    toast.error("Please correct the errors in your registration form.");
+  }
 
   return (
     <section className="flex items-center justify-center bg-white px-6 py-10 md:px-12">
@@ -79,7 +85,7 @@ export default function RightSection() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
+        <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-3">
 
           {/* Full Name */}
           <div>
